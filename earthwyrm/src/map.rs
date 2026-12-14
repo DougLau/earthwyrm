@@ -3,7 +3,7 @@
 use crate::event::MapEvent;
 use crate::state;
 use crate::util;
-use jiff::Zoned;
+use jiff::ZonedDateTime;
 use squarepeg::{MapGrid, Peg, WebMercatorPos, Wgs84Pos};
 use wasm_bindgen_futures::spawn_local;
 use web_sys::{Document, Element};
@@ -226,7 +226,7 @@ impl MapPane {
             ".wyrm-tile { animation: wyrm-fade-out 0.25s forwards; }",
         );
         state::clear_shown_tiles();
-        let start = Zoned::now();
+        let start = ZonedDateTime::now();
         let mut n_fetched = 0;
         let keys = state::missing_keys(peg_nw, peg_se);
         for key in keys {
@@ -236,7 +236,7 @@ impl MapPane {
                 state::cache_wyrm(key, wyrm);
             }
         }
-        let finish = Zoned::now();
+        let finish = ZonedDateTime::now();
         log::debug!("fetched {n_fetched} tiles in {:#}", finish - start);
         let svg = state::render_map(peg_nw, peg_se);
         elem.set_inner_html(&svg);
@@ -355,7 +355,7 @@ impl MapPane {
             log::warn!("do_fetch_edge_tiles fetch already in progress");
             return;
         }
-        let start = Zoned::now();
+        let start = ZonedDateTime::now();
         let mut n_fetched = 0;
         let keys = state::missing_keys(peg_nw, peg_se);
         for key in keys {
@@ -369,7 +369,7 @@ impl MapPane {
                 break;
             }
         }
-        let finish = Zoned::now();
+        let finish = ZonedDateTime::now();
         log::debug!("fetched {n_fetched} edge tiles in {:#}", finish - start);
         state::set_fetch_progress(false);
     }

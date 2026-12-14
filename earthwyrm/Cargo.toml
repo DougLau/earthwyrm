@@ -11,8 +11,7 @@ version.workspace = true
 edition.workspace = true
 
 [dependencies]
-hatmil.workspace = true
-jiff = { version = "0.2", features = ["js"] }
+jiff = { version = "1.0", features = ["js"] }
 log = "0.4"
 js-sys = "0.3"
 percent-encoding = "2.3"
